@@ -1,186 +1,151 @@
-﻿internal class Program
+﻿
+
+
+internal class Program
 {
+    class Account
+    {
+        public string AccountNumber;
+        public string Currency;
+        public  decimal Balance;
+        public static List<Account> accounts = new List<Account>();
+        public static void deposit(string accountNumber, decimal amount)
+        {
+            if (amount <= 0)
+            {
+                throw new ArgumentException("Amount must be greater than zero.");
+            }
+            foreach (var account in accounts)
+            {
+                if (account.AccountNumber == accountNumber)
+                {
+                    account.Balance += amount;
+                    Console.WriteLine($"Deposited {amount} {account.Currency} to account {account.AccountNumber}. New balance: {account.Balance} {account.Currency}");
+
+                }
+            }
+        }
+        public static void withdraw(string accountNumber, decimal amount)
+            {
+                if (amount <= 0)
+                {
+                    throw new ArgumentException("Amount must be greater than zero.");
+                }
+                foreach (var account in accounts)
+                {
+                    if (account.AccountNumber == accountNumber)
+                    {
+                        if (account.Balance >= amount)
+                        {
+                            account.Balance -= amount;
+                            Console.WriteLine($"Withdrew {amount} {account.Currency} from account {account.AccountNumber}. New balance: {account.Balance} {account.Currency}");
+                        }
+                        else
+                        {
+                            Console.WriteLine($"Insufficient funds in account {account.AccountNumber}. Current balance: {account.Balance} {account.Currency}");
+                        }
+                    }
+                }
+        }
+        public static void transfer(string fromAccountNumber, string toAccountNumber, decimal amount)
+        {
+            if (amount <= 0)
+            {
+                throw new ArgumentException("Amount must be greater than zero.");
+            }
+            bool foundFromAccount = false;
+
+
+            foreach (var fromaccount in accounts) { 
+                if (fromaccount.AccountNumber == fromAccountNumber)
+                {
+                    foundFromAccount = true;
+                    if (fromaccount.Balance >= amount)
+                    {
+                        foreach (var toaccount in accounts)
+                        {
+
+                            if (toaccount.AccountNumber == toAccountNumber)
+                            {
+                                if (fromaccount.Currency != toaccount.Currency)
+                                {
+                                    Console.WriteLine($"Cannot transfer between accounts with different currencies: {fromaccount.Currency} and {toaccount.Currency}");
+                                    return;
+                                }
+                                fromaccount.Balance -= amount;
+                                toaccount.Balance += amount;
+                                Console.WriteLine($"Transferred {amount} {fromaccount.Currency} from account {fromaccount.AccountNumber} to account {toaccount.AccountNumber}. New balance: {fromaccount.Balance} {fromaccount.Currency}");
+                                break;
+                            }
+                            
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine($"Insufficient funds in account {fromaccount.AccountNumber}. Current balance: {fromaccount.Balance} {fromaccount.Currency}");
+                    }
+                   
+                }
+                
+            }
+            if (!foundFromAccount)
+            {
+                Console.WriteLine($"From account {fromAccountNumber} not found.");
+            }
+        }
+        
+
+    }
+    class Client
+    {
+        public string Name;
+        public string Surname;
+        public string PersonalNumber;
+      
+        public List<Account> Accounts = new List<Account>();
+    }
     private static void Main(string[] args)
     {
-        //for (int i = 1; i <= 100; i++)
-        //{
-        //    Console.WriteLine(i);
-        //}
-        //for (int i = 2; i <= 100; i = i + 2)
-        //{
-        //    Console.WriteLine(i);
-        //}
-        //for (int i = 100; i >= 1; i--)
-        //{
-        //    Console.WriteLine(i);
-        //}
-        //Console.WriteLine("sheikvanet ricxvi:");
-        //int a = int.Parse(Console.ReadLine());
-        //int sum = 0;
-        //for (int i = 1; i <= a; i++)
-        //{
-        //    sum = sum + i;
+        Console.OutputEncoding = System.Text.Encoding.UTF8;
 
+        Account acc1 = new Account();
+        acc1.AccountNumber = "GE29NB0000000101904917";
+        acc1.Currency = "GEL";
+        acc1.Balance = 100m;
 
-        //}
-        //Console.WriteLine(sum);
-        //        string[] students =
+        Account acc2 = new Account();
+        acc2.AccountNumber = "GE89BG0000000123456789";
+        acc2.Currency = "GEL";
+        acc2.Balance = 200m;
 
-        //{
+        Account.accounts.Add(acc1);
+        Account.accounts.Add(acc2);
 
-        //"Nika",
+        Client client1 = new Client();
+        client1.Name = "გიორგი";
+        client1.Surname = "ბერიძე";
+        client1.PersonalNumber = "01024012345";
+        client1.Accounts.Add(acc1);
 
-        //"Giorgi",
+        Client client2 = new Client();
+        client2.Name = "ნინო";
+        client2.Surname = "კაპანაძე";
+        client2.PersonalNumber = "01024098765";
+        client2.Accounts.Add(acc2);
 
-        //"Ana",
+        Console.WriteLine($"{client1.Name} {client1.Surname} | ბალანსი: {acc1.Balance} {acc1.Currency}");
+        Console.WriteLine($"{client2.Name} {client2.Surname} | ბალანსი: {acc2.Balance} {acc2.Currency}");
+        Console.WriteLine();
 
-        //"Mariam",
+        Account.deposit(acc1.AccountNumber, 50m);
 
-        //"Luka"
+        Account.withdraw(acc2.AccountNumber, 40m);
 
-        //};
-        //        int count = 0;
-        //        foreach (string student in students)
-        //        {
-        //            count++;
+        Account.transfer(acc1.AccountNumber, acc2.AccountNumber, 30m);
 
-        //            Console.WriteLine(count + student);
-        //            if (student.Length > 4)
-        //            {
-        //                Console.WriteLine(student);
-
-
-        //            }
-
-        //}
-
-        //string pass = "admin123";
-        //while (Console.ReadLine() != pass)
-        //{
-        //    Console.WriteLine("sheikvane paroli: ");
-
-        //}
-        //Console.WriteLine("warmatebit shexvedi sistemashi");
-
-        //int number = 25;
-        //int input = int.Parse(Console.ReadLine());
-        //do { Console.WriteLine("gamoicanit ricxvi");
-        //     input = int.Parse(Console.ReadLine());
-        //    if (input > number)
-        //    {
-        //        Console.WriteLine("shekvanili ricxvi metia");
-        //    }
-        //    else if (input < number)
-        //    {
-        //        Console.WriteLine("shekvanili ricxvi naklebia");
-        //    }
-        //    else if(input == number)
-        //        Console.WriteLine("shekvanili ricxvi sworia");
-
-        //} while (number != input); 
-
-        //try
-        //{
-        //    Console.WriteLine("Sheiyvanet pirveli ricxvi:");
-        //    double a = double.Parse(Console.ReadLine());
-
-        //    Console.WriteLine("Sheiyvanet meore ricxvi:");
-        //    double b = double.Parse(Console.ReadLine());
-
-        //    Console.WriteLine("Sheiyvanet operacia (+, -, *, /):");
-        //    string op = Console.ReadLine();
-
-        //    if (op == "+")
-        //    {
-        //        Console.WriteLine(a + b);
-        //    }
-        //    else if (op == "-")
-        //    {
-        //        Console.WriteLine(a - b);
-        //    }
-        //    else if (op == "*")
-        //    {
-        //        Console.WriteLine(a * b);
-        //    }
-        //    else if (op == "/")
-        //    {
-        //        if (b == 0)
-        //        {
-        //            throw new DivideByZeroException();
-        //        }
-        //        else
-        //        {
-        //            Console.WriteLine(a / b);
-        //        }
-        //    }
-        //    else
-        //    {
-        //        Console.WriteLine("Araswori operacia");
-        //    }
-        //}
-        //catch (FormatException)
-        //{
-        //    Console.WriteLine("Sheiyvanet swori ricxvi!");
-        //}
-        //catch (DivideByZeroException)
-        //{
-        //    Console.WriteLine("Nulze gayofa ar sheidzleba!");
-        //}
-        //int[] numbers = { 10, 25, 30, 45, 50, 65, 70 };
-
-        //int sum = 0;
-        //int max = numbers[0];
-        //int min = numbers[0];
-        //int count = 0;
-
-        //foreach (int number in numbers)
-        //{
-        //    sum = sum + number;
-
-        //    if (number > max)
-        //    {
-        //        max = number;
-        //    }
-
-        //    if (number < min)
-        //    {
-        //        min = number;
-        //    }
-
-        //    if (number % 2 == 0)
-        //    {
-        //        count++;
-        //    }
-        //}
-
-        //Console.WriteLine("Jami: " + sum);
-        //Console.WriteLine("Maqsimaluri: " + max);
-        //Console.WriteLine("Minimaluri: " + min);
-        //Console.WriteLine("Luwebis raodenoba: " + count);
-        //Console.WriteLine("Sheiyvanet striqonebis raodenoba:");
-        //int n = int.Parse(Console.ReadLine());
-
-        //for (int i = 1; i <= n; i++)
-        //{
-        //    for (int j = 1; j <= i; j++)
-        //    {
-        //        Console.Write("*");
-        //    }
-
-        //    Console.WriteLine();
-        //}
-        //Console.WriteLine("Sheiyvanet maqsimaluri ricxvi:");
-        //int n = int.Parse(Console.ReadLine());
-
-        //for (int i = 1; i <= n; i++)
-        //{
-        //    for (int j = 1; j <= n; j++)
-        //    {
-        //        Console.Write((i * j) + "\t");
-        //    }
-
-        //    Console.WriteLine();
-        //}
+        Console.WriteLine();
+        Console.WriteLine($"საბოლოო ბალანსი ({client1.Name}): {acc1.Balance} {acc1.Currency}");
+        Console.WriteLine($"საბოლოო ბალანსი ({client2.Name}): {acc2.Balance} {acc2.Currency}");
     }
 }
     
